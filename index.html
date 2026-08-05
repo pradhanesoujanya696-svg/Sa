@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SP — Learn. Watch. Master.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #1E1533;
+    --purple-900: #2E1065;
+    --purple-800: #3E1A8C;
+    --purple-700: #5B21B6;
+    --purple-600: #6D28D9;
+    --purple-500: #8B5CF6;
+    --purple-300: #C4B5FD;
+    --lavender-50: #F7F4FF;
+    --lavender-100: #EFE9FE;
+    --white: #FFFFFF;
+    --line: rgba(46,16,101,0.12);
+    --shadow: 0 20px 50px -20px rgba(46,16,101,0.35);
+    --radius: 18px;
+    --disp: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: var(--body);
+    color: var(--ink);
+    background: var(--white);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline: 3px solid var(--purple-500);
+    outline-offset: 3px;
+  }
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:var(--mono);
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    font-size:.72rem;
+    color:var(--purple-600);
+    font-weight:500;
+  }
+  h1,h2,h3,h4{font-family:var(--disp);font-weight:600;letter-spacing:-0.01em;color:var(--purple-900);}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;border-radius:999px;
+    font-weight:600;font-size:.95rem;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--purple-600),var(--purple-800));
+    color:var(--white);
+    box-shadow: 0 12px 24px -10px rgba(93,33,182,.55);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 30px -12px rgba(93,33,182,.6);}
+  .btn-ghost{
+    background:var(--white);
+    color:var(--purple-700);
+    border:1.5px solid var(--line);
+  }
+  .btn-ghost:hover{border-color:var(--purple-500);background:var(--lavender-50);}
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1180px;margin:0 auto;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:1.15rem;color:var(--purple-900);}
+  .logo-mark{
+    width:40px;height:40px;border-radius:11px;
+    background:linear-gradient(135deg,var(--purple-500),var(--purple-800));
+    display:flex;align-items:center;justify-content:center;
+    color:white;font-family:var(--disp);font-weight:700;font-size:1rem;
+    box-shadow:0 8px 16px -6px rgba(93,33,182,.55);
+  }
+  .nav-links{display:flex;gap:34px;align-items:center;}
+  .nav-links a{font-size:.92rem;font-weight:500;color:var(--ink);opacity:.75;transition:opacity .15s;}
+  .nav-links a:hover{opacity:1;color:var(--purple-700);}
+  .nav-cta{display:flex;gap:12px;align-items:center;}
+  .nav-phone{font-family:var(--mono);font-size:.85rem;color:var(--purple-700);font-weight:500;display:flex;align-items:center;gap:6px;}
+  .menu-btn{display:none;flex-direction:column;gap:5px;padding:8px;}
+  .menu-btn span{width:22px;height:2px;background:var(--purple-900);border-radius:2px;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:100px 0 90px;
+    background:
+      radial-gradient(600px 400px at 85% -10%, var(--lavender-100), transparent 60%),
+      radial-gradient(500px 350px at -5% 90%, var(--lavender-50), transparent 60%),
+      var(--white);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;}
+  .hero h1{font-size:3.4rem;line-height:1.05;margin:18px 0 22px;}
+  .hero h1 em{font-style:normal;color:transparent;background:linear-gradient(120deg,var(--purple-600),var(--purple-500));-webkit-background-clip:text;background-clip:text;}
+  .hero p.lead{font-size:1.08rem;color:#4B4160;max-width:480px;margin-bottom:34px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px;}
+  .hero-trust{display:flex;gap:28px;flex-wrap:wrap;}
+  .hero-trust div{display:flex;flex-direction:column;}
+  .hero-trust strong{font-family:var(--disp);font-size:1.3rem;color:var(--purple-800);}
+  .hero-trust span{font-size:.78rem;color:#6b6280;}
+
+  /* Hero visual: mock video player card */
+  .hero-visual{position:relative;}
+  .player-card{
+    background:var(--purple-900);
+    border-radius:22px;
+    padding:14px;
+    box-shadow:var(--shadow);
+    transform:rotate(1.2deg);
+  }
+  .player-screen{
+    aspect-ratio:16/10;
+    border-radius:14px;
+    background:linear-gradient(160deg,var(--purple-700),var(--purple-900) 70%);
+    position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .player-screen::before{
+    content:"";position:absolute;inset:0;
+    background-image:repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 2px, transparent 2px 40px);
+  }
+  .play-btn{
+    width:64px;height:64px;border-radius:50%;
+    background:rgba(255,255,255,.15);
+    border:1.5px solid rgba(255,255,255,.4);
+    display:flex;align-items:center;justify-content:center;
+    backdrop-filter:blur(6px);
+    z-index:1;
+  }
+  .play-btn::after{
+    content:"";width:0;height:0;
+    border-top:11px solid transparent;border-bottom:11px solid transparent;
+    border-left:18px solid white;margin-left:5px;
+  }
+  .player-meta{display:flex;justify-content:space-between;align-items:center;padding:14px 6px 4px;color:white;}
+  .player-meta .tag{font-family:var(--mono);font-size:.72rem;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:999px;}
+  .player-bar{height:4px;background:rgba(255,255,255,.2);border-radius:4px;margin:0 6px 10px;overflow:hidden;}
+  .player-bar i{display:block;width:38%;height:100%;background:linear-gradient(90deg,var(--purple-300),white);}
+  .float-card{
+    position:absolute;background:white;border-radius:14px;padding:12px 16px;
+    box-shadow:var(--shadow);border:1px solid var(--line);
+    display:flex;align-items:center;gap:10px;font-size:.82rem;font-weight:600;color:var(--purple-800);
+  }
+  .float-1{top:-22px;right:-18px;}
+  .float-2{bottom:-20px;left:-22px;}
+  .dot{width:9px;height:9px;border-radius:50%;background:#22C55E;}
+
+  /* ===== SECTION SHARED ===== */
+  section{padding:88px 0;}
+  .section-head{max-width:640px;margin-bottom:52px;}
+  .section-head h2{font-size:2.1rem;margin-top:12px;}
+  .section-head p{color:#5c5372;margin-top:14px;font-size:1rem;}
+  .alt-bg{background:var(--lavender-50);}
+
+  /* ===== STATS ===== */
+  .stats{background:var(--purple-900);}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .stat{text-align:center;color:white;padding:10px;}
+  .stat strong{font-family:var(--disp);font-size:2.3rem;display:block;background:linear-gradient(120deg,white,var(--purple-300));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .stat span{font-size:.82rem;color:var(--purple-300);letter-spacing:.03em;}
+
+  /* ===== SUBJECTS ===== */
+  .subject-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .subject-card{
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;background:white;transition:transform .2s, box-shadow .2s, border-color .2s;
+  }
+  .subject-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--purple-300);}
+  .subject-icon{
+    width:46px;height:46px;border-radius:12px;
+    background:var(--lavender-100);color:var(--purple-700);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--disp);font-weight:700;margin-bottom:16px;
+  }
+  .subject-card h3{font-size:1.08rem;margin-bottom:6px;}
+  .subject-card p{font-size:.87rem;color:#665e7a;margin-bottom:14px;}
+  .subject-meta{display:flex;gap:14px;font-family:var(--mono);font-size:.72rem;color:var(--purple-600);}
+
+  /* ===== VIDEOS ===== */
+  .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .video-card{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:white;}
+  .video-thumb{
+    aspect-ratio:16/9;position:relative;
+    background:linear-gradient(150deg,var(--purple-600),var(--purple-900));
+    display:flex;align-items:center;justify-content:center;
+  }
+  .video-thumb .play-btn{width:48px;height:48px;}
+  .video-thumb .play-btn::after{border-top-width:8px;border-bottom-width:8px;border-left-width:13px;margin-left:3px;}
+  .video-dur{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.55);color:white;font-family:var(--mono);font-size:.7rem;padding:3px 8px;border-radius:6px;}
+  .video-body{padding:18px;}
+  .video-body .eyebrow{margin-bottom:6px;}
+  .video-body h4{font-size:1rem;margin-bottom:4px;}
+  .video-body p{font-size:.83rem;color:#6b6280;}
+
+  /* ===== NOTES / PDFs — notebook texture ===== */
+  .notes-section{
+    background:
+      repeating-linear-gradient(var(--lavender-50) 0 41px, var(--line) 41px 42px),
+      white;
+    position:relative;
+  }
+  .notes-section::before{
+    content:"";position:absolute;top:0;bottom:0;left:64px;width:2px;
+    background:rgba(93,33,182,.18);
+  }
+  .notes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .note-card{
+    background:white;border:1px solid var(--line);border-radius:14px;
+    padding:20px;box-shadow:0 10px 24px -18px rgba(46,16,101,.4);
+  }
+  .note-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;}
+  .pdf-badge{
+    font-family:var(--mono);font-size:.68rem;font-weight:600;
+    background:var(--purple-700);color:white;padding:4px 8px;border-radius:6px;
+  }
+  .note-pages{font-family:var(--mono);font-size:.72rem;color:#8a80a0;}
+  .note-card h4{font-size:.98rem;margin-bottom:6px;line-height:1.35;}
+  .note-card .download{
+    display:flex;align-items:center;gap:6px;
+    font-size:.82rem;font-weight:600;color:var(--purple-700);margin-top:14px;
+  }
+
+  /* ===== LEARNING PATH (signature) ===== */
+  .path-section{background:var(--purple-900);color:white;position:relative;overflow:hidden;}
+  .path-section .eyebrow{color:var(--purple-300);}
+  .path-section .section-head h2{color:white;}
+  .path-section .section-head p{color:var(--purple-300);}
+  .path-track{position:relative;padding-top:20px;}
+  .path-line{
+    position:absolute;top:38px;left:0;right:0;height:2px;
+    background:linear-gradient(90deg, var(--purple-500), var(--purple-300), var(--purple-500));
+    background-size:200% 100%;
+    animation:flow 6s linear infinite;
+  }
+  @keyframes flow{to{background-position:-200% 0;}}
+  .path-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;position:relative;}
+  .path-step{display:flex;flex-direction:column;align-items:flex-start;}
+  .path-node{
+    width:76px;height:76px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--purple-500), var(--purple-800));
+    border:2px solid rgba(255,255,255,.25);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--disp);font-weight:700;font-size:1.1rem;margin-bottom:18px;
+    box-shadow:0 0 0 6px rgba(139,92,246,.12);
+  }
+  .path-step h4{color:white;font-size:.98rem;margin-bottom:6px;}
+  .path-step p{color:var(--purple-300);font-size:.82rem;}
+
+  /* ===== TESTIMONIALS ===== */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .testi-card{
+    background:var(--lavender-50);border-radius:var(--radius);padding:26px;
+    border:1px solid var(--line);
+  }
+  .testi-card p{font-size:.94rem;color:#453d5c;margin-bottom:18px;}
+  .testi-who{display:flex;align-items:center;gap:12px;}
+  .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--purple-500),var(--purple-800));color:white;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:700;font-size:.85rem;}
+  .testi-who strong{display:block;font-size:.88rem;color:var(--purple-900);}
+  .testi-who span{font-size:.76rem;color:#8a80a0;}
+
+  /* ===== CONTACT ===== */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start;}
+  .contact-info{display:flex;flex-direction:column;gap:22px;}
+  .info-row{display:flex;gap:16px;align-items:flex-start;}
+  .info-icon{
+    width:44px;height:44px;border-radius:12px;flex-shrink:0;
+    background:var(--lavender-100);color:var(--purple-700);
+    display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  }
+  .info-row h4{font-size:.95rem;margin-bottom:3px;color:var(--purple-900);}
+  .info-row p, .info-row a{font-size:.9rem;color:#5c5372;}
+  .info-row a:hover{color:var(--purple-700);}
+
+  form{display:flex;flex-direction:column;gap:14px;background:var(--lavender-50);padding:28px;border-radius:var(--radius);border:1px solid var(--line);}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  label{font-size:.8rem;font-weight:600;color:var(--purple-800);margin-bottom:6px;display:block;}
+  input,textarea{
+    width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);
+    font-family:inherit;font-size:.9rem;background:white;color:var(--ink);
+  }
+  input:focus,textarea:focus{border-color:var(--purple-500);}
+  textarea{resize:vertical;min-height:100px;}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--purple-900);color:var(--purple-300);padding:56px 0 26px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+  .footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  footer h4{color:white;font-size:.88rem;margin-bottom:14px;font-family:var(--disp);}
+  footer ul li{margin-bottom:10px;font-size:.85rem;}
+  footer ul li a:hover{color:white;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:22px;display:flex;justify-content:space-between;font-size:.78rem;flex-wrap:wrap;gap:10px;}
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:2.4rem;}
+    .stats .wrap{grid-template-columns:repeat(2,1fr);}
+    .subject-grid, .video-grid{grid-template-columns:repeat(2,1fr);}
+    .notes-grid{grid-template-columns:repeat(2,1fr);}
+    .path-steps{grid-template-columns:repeat(1,1fr);gap:34px;}
+    .path-line{display:none;}
+    .testi-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+    .menu-btn{display:flex;}
+    .nav-phone{display:none;}
+  }
+  @media (max-width: 560px){
+    .subject-grid, .video-grid, .notes-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .hero h1{font-size:2rem;}
+    section{padding:60px 0;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important;transition-duration:0.001ms !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#top" class="logo"><span class="logo-mark">SP</span> SP Education</a>
+    <ul class="nav-links">
+      <li><a href="#subjects">Subjects</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#notes">Notes &amp; PDFs</a></li>
+      <li><a href="#path">How it works</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:9113219192">📞 9113219192</a>
+      <a href="#contact" class="btn btn-primary">Get started</a>
+    </div>
+    <button class="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">SP · Video lectures · Notes · Practice</span>
+        <h1>Study once, <br><em>remember it</em> for good.</h1>
+        <p class="lead">SP brings clear video lectures, downloadable notes, and exam-ready study material into one purple‑powered platform built for students who want results, not clutter.</p>
+        <div class="hero-actions">
+          <a href="#videos" class="btn btn-primary">Watch a free lecture</a>
+          <a href="#notes" class="btn btn-ghost">Browse notes &amp; PDFs</a>
+        </div>
+        <div class="hero-trust">
+          <div><strong>1,200+</strong><span>Video lectures</span></div>
+          <div><strong>850+</strong><span>Notes &amp; PDFs</span></div>
+          <div><strong>40,000+</strong><span>Students learning with SP</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="player-card">
+          <div class="player-screen">
+            <div class="play-btn"></div>
+          </div>
+          <div class="player-bar"><i></i></div>
+          <div class="player-meta">
+            <span class="tag">Chapter 04 · Chemical Bonding</span>
+            <span class="tag">12:48</span>
+          </div>
+        </div>
+        <div class="float-card float-1"><span class="dot"></span> New notes uploaded</div>
+        <div class="float-card float-2">🔥 92% avg. test score</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="wrap">
+      <div class="stat"><strong>40K+</strong><span>ACTIVE STUDENTS</span></div>
+      <div class="stat"><strong>1,200+</strong><span>VIDEO LECTURES</span></div>
+      <div class="stat"><strong>850+</strong><span>NOTES &amp; PDF SETS</span></div>
+      <div class="stat"><strong>4.8/5</strong><span>AVERAGE RATING</span></div>
+    </div>
+  </section>
+
+  <!-- SUBJECTS -->
+  <section id="subjects">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Subjects on SP</span>
+        <h2>Every subject, one purple thread.</h2>
+        <p>Pick a subject and get the full stack: recorded lectures, chapter‑wise notes, and previous year papers — organised the way you'll actually use them before an exam.</p>
+      </div>
+      <div class="subject-grid">
+        <div class="subject-card">
+          <div class="subject-icon">Ph</div>
+          <h3>Physics</h3>
+          <p>Mechanics to modern physics, taught with diagrams that make sense on revision day.</p>
+          <div class="subject-meta"><span>210 videos</span><span>·</span><span>140 PDFs</span></div>
+        </div>
+        <div class="subject-card">
+          <div class="subject-icon">Ch</div>
+          <h3>Chemistry</h3>
+          <p>Organic, inorganic and physical chemistry broken into short, focused lessons.</p>
+          <div class="subject-meta"><span>195 videos</span><span>·</span><span>132 PDFs</span></div>
+        </div>
+        <div class="subject-card">
+          <div class="subject-icon">Ma</div>
+          <h3>Mathematics</h3>
+          <p>Step‑by‑step problem solving with practice sheets after every concept.</p>
+          <div class="subject-meta"><span>230 videos</span><span>·</span><span>160 PDFs</span></div>
+        </div>
+        <div class="subject-card">
+          <div class="subject-icon">Bi</div>
+          <h3>Biology</h3>
+          <p>NCERT‑aligned lectures with labelled diagrams and quick revision notes.</p>
+          <div class="subject-meta"><span>180 videos</span><span>·</span><span>128 PDFs</span></div>
+        </div>
+        <div class="subject-card">
+          <div class="subject-icon">CS</div>
+          <h3>Computer Science</h3>
+          <p>Programming fundamentals, data structures and board‑exam coding practice.</p>
+          <div class="subject-meta"><span>150 videos</span><span>·</span><span>96 PDFs</span></div>
+        </div>
+        <div class="subject-card">
+          <div class="subject-icon">Co</div>
+          <h3>Commerce</h3>
+          <p>Accounts, economics and business studies, explained with real examples.</p>
+          <div class="subject-meta"><span>140 videos</span><span>·</span><span>102 PDFs</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section id="videos" class="alt-bg">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Video lectures</span>
+        <h2>Lessons made for watching twice.</h2>
+        <p>Every lecture is chaptered, so you can jump straight to the part you didn't get the first time.</p>
+      </div>
+      <div class="video-grid">
+        <div class="video-card">
+          <div class="video-thumb"><div class="play-btn"></div><span class="video-dur">18:20</span></div>
+          <div class="video-body">
+            <span class="eyebrow">Physics</span>
+            <h4>Newton's Laws of Motion</h4>
+            <p>Concept + 6 solved numericals</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumb"><div class="play-btn"></div><span class="video-dur">22:05</span></div>
+          <div class="video-body">
+            <span class="eyebrow">Chemistry</span>
+            <h4>Periodic Table Trends</h4>
+            <p>Concept + memory tricks</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <div class="video-thumb"><div class="play-btn"></div><span class="video-dur">15:40</span></div>
+          <div class="video-body">
+            <span class="eyebrow">Mathematics</span>
+            <h4>Quadratic Equations</h4>
+            <p>Concept + practice set walkthrough</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTES / PDFs -->
+  <section id="notes" class="notes-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Notes &amp; study material</span>
+        <h2>Notes you can revise in one sitting.</h2>
+        <p>Handwritten‑style notes, formula sheets and previous year papers — every PDF built for the night before an exam.</p>
+      </div>
+      <div class="notes-grid">
+        <div class="note-card">
+          <div class="note-top"><span class="pdf-badge">PDF</span><span class="note-pages">24 pages</span></div>
+          <h4>Chemical Bonding — Full Notes</h4>
+          <span class="download">⬇ Download free</span>
+        </div>
+        <div class="note-card">
+          <div class="note-top"><span class="pdf-badge">PDF</span><span class="note-pages">12 pages</span></div>
+          <h4>Trigonometry Formula Sheet</h4>
+          <span class="download">⬇ Download free</span>
+        </div>
+        <div class="note-card">
+          <div class="note-top"><span class="pdf-badge">PDF</span><span class="note-pages">30 pages</span></div>
+          <h4>Human Physiology — Diagrams</h4>
+          <span class="download">⬇ Download free</span>
+        </div>
+        <div class="note-card">
+          <div class="note-top"><span class="pdf-badge">PDF</span><span class="note-pages">18 pages</span></div>
+          <h4>Previous Year Question Bank</h4>
+          <span class="download">⬇ Download free</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARNING PATH (signature element) -->
+  <section id="path" class="path-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How SP works</span>
+        <h2>One path, start to certificate.</h2>
+        <p>The same five steps, every subject, every time — so you always know what's next.</p>
+      </div>
+      <div class="path-track">
+        <div class="path-line" aria-hidden="true"></div>
+        <div class="path-steps">
+          <div class="path-step">
+            <div class="path-node">01</div>
+            <h4>Enroll</h4>
+            <p>Pick a subject and join in under a minute.</p>
+          </div>
+          <div class="path-step">
+            <div class="path-node">02</div>
+            <h4>Watch</h4>
+            <p>Follow chaptered video lectures at your pace.</p>
+          </div>
+          <div class="path-step">
+            <div class="path-node">03</div>
+            <h4>Download</h4>
+            <p>Save the matching notes and PDF material.</p>
+          </div>
+          <div class="path-step">
+            <div class="path-node">04</div>
+            <h4>Practice</h4>
+            <p>Test yourself with chapter‑wise question sets.</p>
+          </div>
+          <div class="path-step">
+            <div class="path-node">05</div>
+            <h4>Get certified</h4>
+            <p>Finish the subject and earn your SP certificate.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Student results</span>
+        <h2>What students say about SP.</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <p>"The notes matched the videos exactly, so revision before my exam took a fraction of the time."</p>
+          <div class="testi-who"><div class="avatar">AK</div><div><strong>Ankita K.</strong><span>Class 12, Science</span></div></div>
+        </div>
+        <div class="testi-card">
+          <p>"I watch the lecture, download the PDF, and I'm done. SP keeps everything in one place."</p>
+          <div class="testi-who"><div class="avatar">RS</div><div><strong>Rohit S.</strong><span>Class 10</span></div></div>
+        </div>
+        <div class="testi-card">
+          <p>"Clear explanations and practice papers that actually match the exam pattern."</p>
+          <div class="testi-who"><div class="avatar">PN</div><div><strong>Priya N.</strong><span>Class 11, Commerce</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="alt-bg">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Get in touch</span>
+        <h2>Have a question? Talk to SP.</h2>
+        <p>Reach out for enrolment help, subject guidance, or anything about your notes and videos.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="info-row">
+            <div class="info-icon">📞</div>
+            <div>
+              <h4>Call us</h4>
+              <a href="tel:9113219192">9113219192</a>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">📍</div>
+            <div>
+              <h4>Visit us</h4>
+              <p>SP Education, Sadalga</p>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">🕒</div>
+            <div>
+              <h4>Support hours</h4>
+              <p>Monday – Saturday, 9:00 AM – 7:00 PM</p>
+            </div>
+          </div>
+        </div>
+        <form onsubmit="event.preventDefault(); this.querySelector('.form-status').textContent='Thanks — we will get back to you soon.';">
+          <div class="form-row">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" type="text" placeholder="Your name" required>
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" type="tel" placeholder="Your number" required>
+            </div>
+          </div>
+          <div>
+            <label for="subject">Subject</label>
+            <input id="subject" type="text" placeholder="e.g. Physics, Class 12">
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="How can we help?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p class="form-status" style="font-size:.82rem;color:var(--purple-700);"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><span class="logo-mark">SP</span> <strong style="color:white;font-family:var(--disp);">SP Education</strong></div>
+        <p style="font-size:.85rem;max-width:280px;">Video lectures, notes and study material, organised so you spend your time learning instead of searching.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#subjects">Subjects</a></li>
+          <li><a href="#videos">Video lectures</a></li>
+          <li><a href="#notes">Notes &amp; PDFs</a></li>
+          <li><a href="#path">How it works</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:9113219192">📞 9113219192</a></li>
+          <li>📍 SP Education, Sadalga</li>
+          <li>Mon – Sat, 9 AM – 7 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SP Education, Sadalga. All rights reserved.</span>
+      <span>Built with purpose, in purple.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.querySelector('.menu-btn');
+  const navLinks = document.querySelector('.nav-links');
+  menuBtn.addEventListener('click', () => {
+    const open = navLinks.style.display === 'flex';
+    navLinks.style.display = open ? 'none' : 'flex';
+    navLinks.style.flexDirection = 'column';
+    navLinks.style.position = 'absolute';
+    navLinks.style.top = '64px';
+    navLinks.style.left = '0';
+    navLinks.style.right = '0';
+    navLinks.style.background = 'white';
+    navLinks.style.padding = '20px 28px';
+    navLinks.style.borderBottom = '1px solid var(--line)';
+    navLinks.style.gap = '18px';
+  });
+</script>
+
+</body>
+</html>
